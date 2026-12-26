@@ -1,0 +1,6 @@
+{
+  "name": "Magma 左手デバイス 簡単登録&徹底図解ガイド (v9)",
+  "description": "iPad・ペンタブ・片手操作を快適にするMagma用仮想左手キーパッド。ブックマークレット登録、編集モード（D&D・行/列変更）、静音タイマー、M1共有コード、自己完結型index.html保存、全12ページ図解ガイドを搭載。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

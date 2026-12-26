@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<!-- saved from url=(0049)file:///C:/Users/dcin5/Desktop/magma-site/LT.html -->
+<html lang="ja"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magma 左手デバイス 簡単登録&amp;徹底図解ガイド (v9) - by Houdana✦</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #1f2937;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    line-height: 1.55;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .page-wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .card {
+    background: #ffffff;
+    color: #1f2937;
+    border: 1px solid #dbeafe;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+  .bg-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 8px 14px;
+  }
+  .bg-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .bg-hex {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    color: #4b5563;
+    text-transform: uppercase;
+  }
+  .bg-swatches {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    border: 1.5px solid #cbd5e1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 0;
+  }
+  .swatch.active {
+    outline: 2px solid #3b82f6;
+    outline-offset: 1px;
+  }
+  .picker-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 999px;
+    border: 1px solid #bfdbfe;
+    background: #f8fbff;
+    color: #1557b0;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .picker-pill input[type="color"] {
+    width: 14px;
+    height: 14px;
+    border: none;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .btn-xs {
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #1f2937;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .btn-xs:hover { background: #f1f5f9; }
+  .title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .title-main {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2937;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .toast-badge {
+    display: none;
+    background: #eff6ff;
+    color: #1557b0;
+    border: 1px solid #bfdbfe;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .toast-badge.show { display: inline-block; }
+  .lead {
+    font-size: 12px;
+    color: #374151;
+    margin: 0 0 10px;
+  }
+  .primary-drag-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    height: 44px;
+    border-radius: 12px;
+    background: #3b82f6;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .primary-drag-btn:hover { background: #2563eb; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 560px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  .btn-outline {
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid #bfdbfe;
+    background: #ffffff;
+    color: #1557b0;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    text-decoration: none;
+  }
+  .btn-outline:hover { background: #eff6ff; }
+  .btn-launch {
+    background: #eff6ff;
+    border-color: #60a5fa;
+    color: #1d4ed8;
+  }
+  .btn-launch:hover { background: #dbeafe; }
+  .spell-box {
+    display: none;
+    width: 100%;
+    height: 82px;
+    margin-top: 10px;
+    border-radius: 10px;
+    border: 1px solid #bfdbfe;
+    background: #f8fafc;
+    padding: 8px 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    color: #1f2937;
+    resize: none;
+  }
+  .spell-box.show { display: block; }
+  .sec-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1557b0;
+    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sec-title.warn { color: #1f2937; }
+  .num-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 12px;
+    color: #1f2937;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .bul-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 12px;
+    color: #1f2937;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .follow-card {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-social-blue {
+    height: 36px;
+    border-radius: 10px;
+    background: #3b82f6;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 12px;
+  }
+  .btn-social-blue:hover { background: #2563eb; }
+  .btn-social-sky {
+    height: 36px;
+    border-radius: 10px;
+    background: #0ea5e9;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 12px;
+  }
+  .btn-social-sky:hover { background: #0284c7; }
+  .meta-note {
+    font-size: 11px;
+    color: #4b5563;
+  }
+
+  /* Interactive Floating Left-Hand Device (v9) */
+  .lh-stage {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 99999;
+    display: none;
+    align-items: flex-start;
+    gap: 12px;
+    user-select: none;
+  }
+  .lh-stage.open { display: flex; }
+  .lh-stage.dock-left { flex-direction: row-reverse; }
+  .lh-device-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .lh-device {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #dbeafe;
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+    overflow: hidden;
+  }
+  .lh-header {
+    padding: 7px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: grab;
+    touch-action: none;
+  }
+  .lh-header:active { cursor: grabbing; }
+  .lh-header-left, .lh-header-right {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .theme-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    border: 1.5px solid rgba(255, 255, 255, 0.75);
+  }
+  .theme-dot.active { border: 2px solid #ffffff; }
+  .timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+  .timer-pill.paused { background: rgba(15, 23, 42, 0.35); }
+  .timer-pill.flash { background: #ef4444; animation: lhPulse 0.7s infinite; }
+  @keyframes lhPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+  .hdr-btn {
+    height: 22px;
+    min-width: 22px;
+    padding: 0 7px;
+    border: none;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hdr-btn.active { background: rgba(255, 255, 255, 0.44); }
+  .hdr-btn:hover { background: rgba(255, 255, 255, 0.36); }
+  .lh-body {
+    padding: 10px;
+    background: #ffffff;
+  }
+  .lh-body.hidden { display: none; }
+  .lh-grid {
+    display: grid;
+    gap: 8px;
+  }
+  .lh-key {
+    border-radius: 12px;
+    border: 1px solid #93c5fd;
+    background: #ffffff;
+    padding: 6px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.12s ease, transform 0.08s ease;
+  }
+  .lh-key:active { transform: scale(0.97); }
+  .lh-key-label {
+    font-weight: 600;
+    color: #1f2937;
+    line-height: 1.2;
+  }
+  .lh-key-hint {
+    color: #6b7280;
+    margin-top: 2px;
+  }
+  .lh-empty {
+    border-radius: 12px;
+    background: #f5f6f8;
+    border: 1px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9ca3af;
+    font-size: 12px;
+  }
+  .lh-size-card {
+    border-radius: 12px;
+    border: 1px solid #93c5fd;
+    background: #ffffff;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .lh-size-top {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 4px 4px;
+    cursor: pointer;
+  }
+  .lh-size-top:hover { background: #f8fafc; }
+  .lh-size-bot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    color: #374151;
+  }
+  /* Ultra-tiny single-row horizontal edit mini-bar */
+  .lh-edit-bar {
+    border-top: 1px solid #dbeafe;
+    background: #f8fbff;
+    padding: 2px 4px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px;
+    white-space: nowrap;
+  }
+  .lh-edit-bar.show { display: flex; }
+  .mini-grp {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    border: 1px solid #dbeafe;
+    background: #ffffff;
+    border-radius: 4px;
+    padding: 0 3px;
+    height: 17px;
+    font-size: 9px;
+    line-height: 15px;
+    font-weight: 600;
+    color: #1f2937;
+  }
+  .mini-btn {
+    width: 15px;
+    height: 15px;
+    line-height: 15px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1557b0;
+    font-size: 9px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .mini-btn:disabled { opacity: 0.35; cursor: default; }
+  .mini-act {
+    height: 15px;
+    line-height: 15px;
+    padding: 0 4px;
+    border-radius: 4px;
+    border: 1px solid #bfdbfe;
+    background: #ffffff;
+    color: #1557b0;
+    font-size: 9px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .mini-act.danger {
+    border-color: #fecaca;
+    color: #dc2626;
+  }
+  .resize-grip {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 18px;
+    height: 18px;
+    cursor: nwse-resize;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 3px;
+    touch-action: none;
+  }
+  .lh-status-pill {
+    margin-top: 6px;
+    background: #ffffff;
+    color: #1557b0;
+    border: 1px solid #bfdbfe;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    display: none;
+  }
+  .lh-status-pill.show { display: inline-block; }
+
+  /* Side Popovers (Cell Edit / Share / Timer) */
+  .side-card {
+    width: 280px;
+    max-width: 90vw;
+    background: #ffffff;
+    color: #1f2937;
+    border: 1px solid #93c5fd;
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .side-card.show { display: flex; }
+  .side-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 600;
+    color: #1557b0;
+  }
+  .side-close {
+    width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: #1f2937;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .side-input, .side-select {
+    width: 100%;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #1f2937;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+  .timer-box {
+    border: 1px solid #dbeafe;
+    background: #f8fbff;
+    border-radius: 12px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .row-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .preset-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+
+  /* Side-Docked Dark-Navy (#1e293b) 12-Page SVG-Illustrated Help Modal */
+  .help-panel {
+    width: 500px;
+    max-width: 92vw;
+    background: #1e293b;
+    color: #ffffff;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.28);
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .help-panel.show { display: flex; }
+  .help-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .help-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.35;
+  }
+  .help-sub {
+    margin: 2px 0 0;
+    font-size: 11.5px;
+    color: #94a3b8;
+  }
+  .help-close {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    border: none;
+    background: #334155;
+    color: #e2e8f0;
+    font-size: 15px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .help-close:hover { background: #475569; color: #ffffff; }
+  .help-white-box {
+    background: #ffffff;
+    color: #1f2937;
+    border-radius: 14px;
+    padding: 10px 12px;
+  }
+  .help-step { margin-bottom: 8px; }
+  .help-step:last-child { margin-bottom: 0; }
+  .help-step-h {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #1557b0;
+  }
+  .help-step-d {
+    font-size: 11.5px;
+    color: #1f2937;
+    padding-left: 14px;
+    margin-top: 2px;
+  }
+  .help-tip {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #1f2937;
+  }
+  .help-pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .page-dot {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    border: none;
+    background: #334155;
+    color: #cbd5e1;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .page-dot:hover { background: #475569; color: #ffffff; }
+  .page-dot.active {
+    background: #3b82f6;
+    color: #ffffff;
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+  <!-- COMPACT PAGE BACKGROUND COLOR CUSTOMIZER BAR -->
+  <div class="card bg-bar">
+    <div class="bg-bar-left">
+      <span style="color:#1557b0;">🎨</span>
+      <span>背景色カスタマイズ</span>
+      <span id="bg-hex-label" class="bg-hex">#ffffff</span>
+    </div>
+    <div class="bg-swatches">
+      <button type="button" class="swatch active" data-bg="#ffffff" style="background:#ffffff;color:#1557b0;" aria-label="ホワイト">✓</button>
+      <button type="button" class="swatch" data-bg="#eff6ff" style="background:#eff6ff;color:#1557b0;" aria-label="ソフトブルー"></button>
+      <button type="button" class="swatch" data-bg="#fdf2f8" style="background:#fdf2f8;color:#1557b0;" aria-label="ソフトピンク"></button>
+      <button type="button" class="swatch" data-bg="#fefce8" style="background:#fefce8;color:#1557b0;" aria-label="ウォームクリーム"></button>
+      <button type="button" class="swatch" data-bg="#1e293b" style="background:#1e293b;color:#ffffff;" aria-label="ダークスレート"></button>
+      <label class="picker-pill">
+        <input type="color" id="bg-color-picker" value="#ffffff" aria-label="カスタム背景色ピッカー">
+        <span>自由選択</span>
+      </label>
+      <button type="button" class="btn-xs" id="bg-reset-btn">リセット</button>
+    </div>
+  </div>
+
+  <!-- CARD 1: Magma 左手デバイス -->
+  <div class="card">
+    <div class="title-row">
+      <div class="title-main">
+        <span style="color:#ec709b;">🎨</span>
+        <span>Magma 左手デバイス</span>
+      </div>
+      <span id="landing-toast" class="toast-badge">タブレット用呪文をコピーしました</span>
+    </div>
+    <p class="lead">
+      下の青いボタンを、ブラウザ上部のブックマークバーへドラッグ＆ドロップするだけで登録できます！
+    </p>
+
+    <a id="bookmarklet-link" class="primary-drag-btn" href="javascript:(function(){if(document.getElementById('magma-lh-dev')){document.getElementById('magma-lh-dev').remove();return;}var d=document.createElement('div');d.id='magma-lh-dev';d.dataset.cfg='%7B%22rows%22%3A2%2C%22cols%22%3A2%2C%22slots%22%3A%5B%7B%22id%22%3A%22redo%22%2C%22label%22%3A%22%E3%82%84%E3%82%8A%E7%9B%B4%E3%81%99%22%2C%22keyHint%22%3A%22Ctrl%2BY%22%2C%22keyCode%22%3A%22KeyY%22%7D%2C%7B%22id%22%3A%22eraser%22%2C%22label%22%3A%22%E6%B6%88%E3%81%97%E3%82%B4%E3%83%A0%22%2C%22keyHint%22%3A%22E%22%2C%22keyCode%22%3A%22KeyE%22%7D%2C%7B%22id%22%3A%22undo%22%2C%22label%22%3A%22%E6%88%BB%E3%81%99%22%2C%22keyHint%22%3A%22Ctrl%2BZ%22%2C%22keyCode%22%3A%22KeyZ%22%7D%2C%7B%22id%22%3A%22pen%22%2C%22label%22%3A%22%E3%83%9A%E3%83%B3%22%2C%22keyHint%22%3A%22B%22%2C%22keyCode%22%3A%22KeyB%22%7D%5D%2C%22themeColor%22%3A%22%23659df6%22%7D';d.style.cssText='position:fixed;top:16px;left:16px;z-index:999999;background:#fff;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,0.16);overflow:visible;font-family:sans-serif;width:360px;';d.innerHTML='&lt;div style=&quot;background:#659df6;color:#fff;padding:6px 10px;border-radius:14px 14px 0 0;display:flex;justify-content:space-between;align-items:center;font-size:12px;&quot;&gt;&lt;span id=&quot;magma-lh-tmr&quot; style=&quot;cursor:pointer;background:rgba(255,255,255,0.24);padding:2px 8px;border-radius:99px;&quot;&gt;60:00&lt;/span&gt;&lt;button onclick=&quot;this.closest(\'#magma-lh-dev\').remove()&quot; style=&quot;background:rgba(255,255,255,0.25);border:none;color:#fff;border-radius:99px;width:20px;height:20px;cursor:pointer;&quot;&gt;×&lt;/button&gt;&lt;/div&gt;&lt;div style=&quot;padding:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;text-align:center;&quot;&gt;'+[&quot;やり直す&quot;,&quot;消しゴム&quot;,&quot;戻す&quot;,&quot;ペン&quot;].map(function(l){return l?'&lt;div style=&quot;border:1.5px solid #93c5fd;border-radius:10px;padding:14px 4px;font-weight:500;&quot;&gt;'+l+'&lt;/div&gt;':'&lt;div style=&quot;background:#f3f4f6;border-radius:10px;padding:14px 4px;&quot;&gt;&lt;/div&gt;';}).join('')+'&lt;/div&gt;';var s=3600,run=true,tEl=d.querySelector('#magma-lh-tmr');setInterval(function(){if(run&amp;&amp;s&gt;0){s--;var m=String(Math.floor(s/60)).padStart(2,'0'),sc=String(s%60).padStart(2,'0');if(tEl)tEl.textContent=m+':'+sc;}},1000);if(tEl){tEl.onclick=function(){run=!run;};tEl.ondblclick=function(){s=3600;run=true;tEl.textContent='60:00';};}document.body.appendChild(d);})();">
+      <span>🎨</span>
+      <span>Magma左手デバイス</span>
+    </a>
+
+    <div class="grid-2" style="margin-bottom:10px;">
+      <button type="button" class="btn-outline" id="copy-spell-btn">
+        <span>📋</span>
+        <span>タブレット用：呪文をワンタップコピー</span>
+      </button>
+      <button type="button" class="btn-outline" id="toggle-spell-btn">
+        <span>🔍</span>
+        <span>呪文を直接表示</span>
+      </button>
+    </div>
+
+    <textarea id="spell-textarea" class="spell-box" readonly="" aria-label="ブックマークレット呪文">javascript:(function(){if(document.getElementById('magma-lh-dev')){document.getElementById('magma-lh-dev').remove();return;}var d=document.createElement('div');d.id='magma-lh-dev';d.dataset.cfg='%7B%22rows%22%3A2%2C%22cols%22%3A2%2C%22slots%22%3A%5B%7B%22id%22%3A%22redo%22%2C%22label%22%3A%22%E3%82%84%E3%82%8A%E7%9B%B4%E3%81%99%22%2C%22keyHint%22%3A%22Ctrl%2BY%22%2C%22keyCode%22%3A%22KeyY%22%7D%2C%7B%22id%22%3A%22eraser%22%2C%22label%22%3A%22%E6%B6%88%E3%81%97%E3%82%B4%E3%83%A0%22%2C%22keyHint%22%3A%22E%22%2C%22keyCode%22%3A%22KeyE%22%7D%2C%7B%22id%22%3A%22undo%22%2C%22label%22%3A%22%E6%88%BB%E3%81%99%22%2C%22keyHint%22%3A%22Ctrl%2BZ%22%2C%22keyCode%22%3A%22KeyZ%22%7D%2C%7B%22id%22%3A%22pen%22%2C%22label%22%3A%22%E3%83%9A%E3%83%B3%22%2C%22keyHint%22%3A%22B%22%2C%22keyCode%22%3A%22KeyB%22%7D%5D%2C%22themeColor%22%3A%22%23659df6%22%7D';d.style.cssText='position:fixed;top:16px;left:16px;z-index:999999;background:#fff;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,0.16);overflow:visible;font-family:sans-serif;width:360px;';d.innerHTML='&lt;div style="background:#659df6;color:#fff;padding:6px 10px;border-radius:14px 14px 0 0;display:flex;justify-content:space-between;align-items:center;font-size:12px;"&gt;&lt;span id="magma-lh-tmr" style="cursor:pointer;background:rgba(255,255,255,0.24);padding:2px 8px;border-radius:99px;"&gt;60:00&lt;/span&gt;&lt;button onclick="this.closest(\'#magma-lh-dev\').remove()" style="background:rgba(255,255,255,0.25);border:none;color:#fff;border-radius:99px;width:20px;height:20px;cursor:pointer;"&gt;×&lt;/button&gt;&lt;/div&gt;&lt;div style="padding:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;text-align:center;"&gt;'+["やり直す","消しゴム","戻す","ペン"].map(function(l){return l?'&lt;div style="border:1.5px solid #93c5fd;border-radius:10px;padding:14px 4px;font-weight:500;"&gt;'+l+'&lt;/div&gt;':'&lt;div style="background:#f3f4f6;border-radius:10px;padding:14px 4px;"&gt;&lt;/div&gt;';}).join('')+'&lt;/div&gt;';var s=3600,run=true,tEl=d.querySelector('#magma-lh-tmr');setInterval(function(){if(run&amp;&amp;s&gt;0){s--;var m=String(Math.floor(s/60)).padStart(2,'0'),sc=String(s%60).padStart(2,'0');if(tEl)tEl.textContent=m+':'+sc;}},1000);if(tEl){tEl.onclick=function(){run=!run;};tEl.ondblclick=function(){s=3600;run=true;tEl.textContent='60:00';};}document.body.appendChild(d);})();</textarea>
+
+    <div class="grid-2">
+      <button type="button" class="btn-outline btn-launch" id="launch-device-btn">
+        <span>▶ このページで左手デバイスを起動</span>
+      </button>
+      <button type="button" class="btn-outline" id="open-help-direct-btn">
+        <span>📖 徹底図解ヘルプガイドを開く</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- CARD 2: 登録から起動までの使い方 -->
+  <div class="card">
+    <div class="sec-title">
+      <span>📖</span>
+      <span>登録から起動までの使い方</span>
+    </div>
+    <ol class="num-list">
+      <li>1. <strong>PCの方：</strong>上の青いボタンをブラウザ上部のブックマークバー（Ctrl+Shift+B で表示）へドラッグします。</li>
+      <li>2. <strong>iPad / Android / タブレットの方：</strong>「呪文をワンタップコピー」を押し、適当なページをお気に入り登録 ＞「編集」でURL欄に貼り付けて保存します。</li>
+      <li>3. <strong>起動方法：</strong>Magmaのキャンバス画面を開いて、登録したお気に入りを1回タップすると出現します！（もう一度押すと閉じます）</li>
+      <li>4. <strong>徹底図解ガイド：</strong>デバイス右上の「？」ボタンを押すと、ツールプリセット1〜6の登録・マイブラシ保存・ショートカット設定・Art Jam攻略法まで図解付き全12ページで見られます！</li>
+    </ol>
+  </div>
+
+  <!-- CARD 3: ご利用上の注意 -->
+  <div class="card">
+    <div class="sec-title warn">
+      <span style="color:#f59e0b;">⚠️</span>
+      <span>ご利用上の注意</span>
+    </div>
+    <ul class="bul-list">
+      <li>ブラウザの「新しいタブ」や「検索画面」ではセキュリティ制限のため動きません。必ずMagmaのキャンバス画面で起動してください。</li>
+      <li>キー入力が反応しない時は、キーボードが半角英数モードになっているか確認してください。</li>
+      <li>設定はブラウザに自動保存されます。消えないよう「編集 ＞ 共有」から設定コードを控えておくのがおすすめです。</li>
+      <li>本ツールは個人制作の非公式補助ツールです。Magma公式へのお問い合わせはお控えください。</li>
+    </ul>
+  </div>
+
+  <!-- CARD 4: 使ってよかったら Houdana✦ をフォロー！ -->
+  <div class="card follow-card">
+    <div style="font-size:14px;font-weight:600;color:#1557b0;">
+      ✨ 使ってよかったら Houdana✦ をフォロー！ ✨
+    </div>
+    <div style="font-size:12px;color:#374151;">
+      お絵描きやArt Jamが快適になったら、ぜひギャラリーのフォローや応援をよろしくお願いします！
+    </div>
+    <div class="grid-2" style="width:100%;">
+      <a class="btn-social-blue" href="https://magma.com/artist/eieieo/gallery" target="_blank" rel="noopener noreferrer">
+        <span>🎨</span>
+        <span>Magmaで Houdana✦ をフォローする ↗</span>
+      </a>
+      <a class="btn-social-sky" href="https://booth.pm/" target="_blank" rel="noopener noreferrer">
+        <span>🛍️</span>
+        <span>BOOTHショップを見る ↗</span>
+      </a>
+    </div>
+    <div class="meta-note">ギャラリーURL：https://magma.com/artist/eieieo/gallery</div>
+    <div class="meta-note">by Houdana✦</div>
+  </div>
+</div>
+
+<!-- FLOATING INTERACTIVE LEFT-HAND DEVICE + SIDE PANELS -->
+<div id="lh-stage" class="lh-stage" style="left: 123px; top: 240px;">
+  <div class="lh-device-wrap">
+    <div id="lh-device" class="lh-device" style="width: 446px;">
+      <div id="lh-header" class="lh-header" style="background:#659df6;">
+        <div class="lh-header-left">
+          <span class="theme-dot active" data-theme="0" style="background:#659df6;"></span>
+          <span class="theme-dot" data-theme="1" style="background:#f472b6;"></span>
+          <span class="theme-dot" data-theme="2" style="background:#4ade80;"></span>
+          <span class="theme-dot" data-theme="3" style="background:#a78bfa;"></span>
+          <span id="lh-timer-pill" class="timer-pill" aria-label="クリックでタイマー設定">⏱ <span id="lh-timer-text">50:15</span></span>
+        </div>
+        <div class="lh-header-right">
+          <button type="button" id="lh-help-btn" class="hdr-btn" aria-label="全12ページ図解ヘルプ">？</button>
+          <button type="button" id="lh-edit-btn" class="hdr-btn" aria-label="ボタン配置を編集">編集</button>
+          <button type="button" id="lh-min-btn" class="hdr-btn" aria-label="最小化">－</button>
+          <button type="button" id="lh-close-btn" class="hdr-btn" aria-label="閉じる">×</button>
+        </div>
+      </div>
+
+      <div id="lh-body" class="lh-body">
+        <div id="lh-grid" class="lh-grid" style="grid-template-columns: repeat(4, minmax(0px, 1fr)); grid-template-rows: repeat(2, minmax(64px, 1fr));"><div class="lh-key" style="grid-area: 1 / 1; border-color: rgb(147, 197, 253);"><span class="lh-key-label" style="font-size:14px;">やり直す</span><span class="lh-key-hint" style="font-size:12px;">Ctrl+Y</span></div><div class="lh-key" style="grid-area: 1 / 2; border-color: rgb(147, 197, 253);"><span class="lh-key-label" style="font-size:14px;">消しゴム</span><span class="lh-key-hint" style="font-size:12px;">E</span></div><div class="lh-empty" style="grid-area: 1 / 4;"></div><div class="lh-key" style="grid-area: 2 / 1; border-color: rgb(147, 197, 253);"><span class="lh-key-label" style="font-size:14px;">戻す</span><span class="lh-key-hint" style="font-size:12px;">Ctrl+Z</span></div><div class="lh-key" style="grid-area: 2 / 2; border-color: rgb(147, 197, 253);"><span class="lh-key-label" style="font-size:14px;">ペン</span><span class="lh-key-hint" style="font-size:12px;">B</span></div><div class="lh-empty" style="grid-area: 2 / 4;"></div><div class="lh-size-card" style="grid-area: 1 / 3 / span 2; border-color: rgb(147, 197, 253);"><div class="lh-size-top"><span style="font-size:12px;font-weight:600;color:#374151;">▲ サイズ</span><span style="font-size:14px;font-weight:600;color:#1d4ed8;">--</span></div><div class="lh-size-bot" style="background: rgb(238, 244, 255); height: 44px;">▼</div></div></div>
+      </div>
+
+      <!-- Ultra-tiny single-row edit bar -->
+      <div id="lh-edit-bar" class="lh-edit-bar">
+        <div style="display:flex;align-items:center;gap:2px;">
+          <span class="mini-grp">
+            <span>行<span id="lbl-rows">2</span></span>
+            <button type="button" class="mini-btn" id="row-dec">-</button>
+            <button type="button" class="mini-btn" id="row-inc">+</button>
+          </span>
+          <span class="mini-grp">
+            <span>列<span id="lbl-cols">3</span></span>
+            <button type="button" class="mini-btn" id="col-dec">-</button>
+            <button type="button" class="mini-btn" id="col-inc">+</button>
+          </span>
+          <span class="mini-grp">
+            <span id="lbl-scale">100%</span>
+            <button type="button" class="mini-btn" id="scale-dec">-</button>
+            <button type="button" class="mini-btn" id="scale-inc">+</button>
+          </span>
+        </div>
+        <div style="display:flex;align-items:center;gap:2px;">
+          <button type="button" class="mini-act" id="share-open-btn">共有</button>
+          <button type="button" class="mini-act danger" id="reset-dev-btn">初期化</button>
+        </div>
+      </div>
+
+      <div id="lh-resize-grip" class="resize-grip" aria-label="ドラッグで拡大縮小">
+        <svg width="11" height="11" viewBox="0 0 11 11" style="color:#659df6;">
+          <path d="M10 2L2 10M10 6L6 10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path>
+        </svg>
+      </div>
+    </div>
+    <div id="lh-status-pill" class="lh-status-pill">2行×3列に変更しました</div>
+  </div>
+
+  <!-- Side Popover: Timer with Volume / Silent Controls -->
+  <div id="timer-side-card" class="side-card">
+    <div class="side-hdr">
+      <span>⏱ ワンドロ・作業タイマー設定</span>
+      <button type="button" class="side-close" id="close-timer-card">×</button>
+    </div>
+    <div class="timer-box">
+      <div class="row-between">
+        <button type="button" class="btn-xs" id="timer-mute-btn">🔉 無音・点滅のみにする</button>
+        <button type="button" class="btn-xs" id="timer-test-btn">🔔 テスト鳴らし</button>
+      </div>
+      <div class="row-between" style="font-size:11px;">
+        <span>終了チャイム音量</span>
+        <strong id="timer-vol-label" style="color:#1557b0;">12%（極小・安心）</strong>
+      </div>
+      <input type="range" id="timer-vol-slider" min="0" max="100" step="1" value="12" style="width:100%;">
+    </div>
+    <div class="grid-2" style="gap:4px;">
+      <button type="button" class="btn-xs" id="mode-down-btn" style="background:#dbeafe;color:#1557b0;font-weight:700;">カウントダウン</button>
+      <button type="button" class="btn-xs" id="mode-up-btn">カウントアップ</button>
+    </div>
+    <div id="preset-wrap" style="display:flex;flex-direction:column;gap:6px;">
+      <div class="preset-row">
+        <button type="button" class="btn-xs preset-min" data-min="60">60分</button>
+        <button type="button" class="btn-xs preset-min" data-min="30">30分</button>
+        <button type="button" class="btn-xs preset-min" data-min="15">15分</button>
+        <button type="button" class="btn-xs preset-min" data-min="5">5分</button>
+      </div>
+      <div class="row-between">
+        <input type="number" id="custom-min" class="side-input" min="0" max="999" value="60" style="text-align:center;">
+        <span>分</span>
+        <input type="number" id="custom-sec" class="side-input" min="0" max="59" value="00" style="text-align:center;">
+        <span>秒</span>
+        <button type="button" class="btn-xs" id="apply-timer-btn" style="background:#dbeafe;color:#1557b0;font-weight:700;">セット</button>
+      </div>
+    </div>
+    <div class="row-between">
+      <button type="button" class="btn-outline" id="timer-toggle-btn" style="flex:1;height:30px;background:#3b82f6;color:#ffffff;border:none;">一時停止</button>
+      <button type="button" class="btn-outline" id="timer-reset-btn" style="height:30px;">リセット</button>
+    </div>
+  </div>
+
+  <!-- Side Popover: Cell Assignment -->
+  <div id="cell-side-card" class="side-card">
+    <div class="side-hdr">
+      <span id="cell-card-title">枠 #1 機能割り当て</span>
+      <button type="button" class="side-close" id="close-cell-card">×</button>
+    </div>
+    <select id="cell-preset-select" class="side-select">
+      <option value="__blank__">空き枠（ブランク）</option>
+      <option value="redo">やり直す (Ctrl+Y)</option>
+      <option value="undo">戻す (Ctrl+Z)</option>
+      <option value="pen">ペン (B)</option>
+      <option value="eraser">消しゴム (E)</option>
+      <option value="eyedrop">スポイト (I)</option>
+      <option value="flip">左右反転 (H)</option>
+      <option value="lasso">投げ縄 (L)</option>
+      <option value="fill">塗りつぶし (G)</option>
+      <option value="hand">手のひら (Space)</option>
+      <option value="zoomIn">拡大 (+)</option>
+      <option value="zoomOut">縮小 (-)</option>
+      <option value="clear">全消去 (Del)</option>
+      <option value="preset1">プリセット1 (1)</option>
+      <option value="preset2">プリセット2 (2)</option>
+      <option value="preset3">プリセット3 (3)</option>
+      <option value="__custom__">カスタムキー（自由入力）</option>
+    </select>
+    <input type="text" id="cell-label-input" class="side-input" placeholder="表示名（例: 主線）">
+    <input type="text" id="cell-key-input" class="side-input" placeholder="キー（例: Ctrl+Z）">
+  </div>
+
+  <!-- Side Popover: M1 Share Code -->
+  <div id="share-side-card" class="side-card">
+    <div class="side-hdr">
+      <span>M1共有コード（保存・読込）</span>
+      <div style="display:flex;gap:4px;">
+        <button type="button" class="btn-xs" id="copy-m1-btn" style="background:#dbeafe;color:#1557b0;font-weight:700;">M1コピー</button>
+        <button type="button" class="side-close" id="close-share-card">×</button>
+      </div>
+    </div>
+    <div class="row-between">
+      <input type="text" id="m1-code-input" class="side-input" value="M1:eyJ2IjoxLCJyIjoyLCJjIjoyLCJzIjpbeyJpZCI6InJlZG8iLCJsYWJlbCI6IuOChOOCiuebtOOBmSIsImtleUhpbnQiOiJDdHJsK1kiLCJrZXlDb2RlIjoiS2V5WSJ9LHsiaWQiOiJlcmFzZXIiLCJsYWJlbCI6Iua2iOOBl+OCtOODoCIsImtleUhpbnQiOiJFIiwia2V5Q29kZSI6IktleUUifSx7ImlkIjoidW5kbyIsImxhYmVsIjoi5oi744GZIiwia2V5SGludCI6IkN0cmwrWiIsImtleUNvZGUiOiJLZXlaIn0seyJpZCI6InBlbiIsImxhYmVsIjoi44Oa44OzIiwia2V5SGludCI6IkIiLCJrZXlDb2RlIjoiS2V5QiJ9XSwic2MiOjIsInNyIjowLCJ6IjoxMDB9" style="font-family:monospace;font-size:11px;">
+      <button type="button" class="btn-xs" id="load-m1-btn">読込</button>
+    </div>
+  </div>
+
+  <!-- Side-Docked Dark-Navy (#1e293b) 12-Page SVG-Illustrated Help Modal -->
+  <div id="help-panel" class="help-panel">
+    <div class="help-top">
+      <div>
+        <h2 id="help-title" class="help-title">縦長「▲ サイズ / ▼」カードとリアルタイムpx表示</h2>
+        <p id="help-sub" class="help-sub">目視で太さを確認しながら、ストロークの合間に一瞬でブラシ径を上下させる</p>
+      </div>
+      <button type="button" id="help-close-btn" class="help-close" aria-label="ヘルプを閉じる">×</button>
+    </div>
+    <div id="help-diagram-box" class="help-white-box"><svg viewBox="0 0 640 165" style="width:100%;height:auto;display:block;"><rect x="8" y="6" width="624" height="192" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"></rect><path d="M9 20 A13 13 0 0 1 22 7 L618 7 A13 13 0 0 1 631 20 L631 36 L9 36 Z" fill="#f1f7fe"></path><circle cx="28" cy="21" r="5" fill="#fca5a5"></circle><circle cx="44" cy="21" r="5" fill="#fde047"></circle><circle cx="60" cy="21" r="5" fill="#86efac"></circle><text x="84" y="25" font-size="11" fill="#3b82f6" font-weight="bold">4 / 12 : 縦長「▲ サイズ / ▼」カードとリアルタイムpx表示</text><rect x="24" y="48" width="592" height="102" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"></rect><text x="320" y="84" font-size="14" fill="#1e3a8a" text-anchor="middle" font-weight="bold">縦長「▲ サイズ / ▼」カードとリアルタイムpx表示</text><text x="320" y="110" font-size="11" fill="#334155" text-anchor="middle">目視で太さを確認しながら、ストロークの合間に一瞬でブラシ径を上下させる</text><text x="320" y="134" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="bold">下の①〜③手順とヒントを確認して操作しよう！</text></svg></div>
+    <div id="help-steps-box" class="help-white-box"><div class="help-step"><div class="help-step-h">① 上半分「▲ サイズ」タップで太く、下半分「▼」タップで細く調整</div><div class="help-step-d">縦2マス分の大きなサイズカードは、上半分を押すとブラシサイズが増加（＋2px / ]キー送信）、色付きの下半分を押すと減少（－2px / [キー送信）します。親指を見ずに押し分けられる設計です。</div></div><div class="help-step"><div class="help-step-h">② カード中央に現在のブラシ太さ（px数値）をリアルタイム表示</div><div class="help-step-d">サイズを変更するとカード中央の「--」が「16px」「24px」のようにリアルタイム更新されるため、キャンバスに試し描きする前から現在のペン太さを一目で把握できます。</div></div><div class="help-step"><div class="help-step-h">③ サイズカード自体も編集モードで好きな列へドラッグ移動可能</div><div class="help-step-d">初期状態では右端に配置されていますが、「編集」を押してドラッグすれば、左端や中央など自分の親指が最も届きやすい列へ自由に移動できます。</div></div><div class="help-tip">💡 ラフ描きは大きく（30〜60px）、主線入れは細く（4〜12px）とメリハリをつけると描画スピードが格段に上がります。</div></div>
+    <div id="help-pager" class="help-pager"><button type="button" class="page-dot">1</button><button type="button" class="page-dot">2</button><button type="button" class="page-dot">3</button><button type="button" class="page-dot active">4</button><button type="button" class="page-dot">5</button><button type="button" class="page-dot">6</button><button type="button" class="page-dot">7</button><button type="button" class="page-dot">8</button><button type="button" class="page-dot">9</button><button type="button" class="page-dot">10</button><button type="button" class="page-dot">11</button><button type="button" class="page-dot">12</button></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var BTN_TAG = "button";
+  var GUIDE_PAGES = [{"category":"1 / 12","title":"Magma 左手デバイスとは？","subtitle":"iPad・ペンタブ・片手操作を劇的に快適にする仮想左手キーパッド","steps":[{"heading":"① ブラウザ上のMagmaキャンバスに直接浮かぶ補助パッド","detail":"専用アプリのインストール不要。Magmaの描画画面を開いた状態でお気に入りをタップするだけで、画面上にコンパクトな左手デバイスが表示されます。"},{"heading":"② ワンタップでショートカットキーを自動送信","detail":"「戻す(Ctrl+Z)」「やり直す(Ctrl+Y)」「ペン(B)」「消しゴム(E)」「サイズ変更」など、頻繁に使うキーを親指や左手で直感的に押せます。"},{"heading":"③ 上部バーで移動・テーマ色変更・タイマー管理も完結","detail":"青いヘッダーをドラッグして好きな場所へ移動でき、Art Jam用のカウントダウンタイマーや4色のテーマ切替も搭載しています。"}],"tip":"描画の邪魔にならないよう、右上の「－」ボタンでいつでも細長いバーに折りたためます。","diagramId":"p1_overview"},{"category":"2 / 12","title":"移動・65〜160%拡大縮小・バー最小化の操作","subtitle":"iPad miniから大型液タブまで、手の大きさやキャンバス位置に合わせて自在にフィット","steps":[{"heading":"① 上部カラーバーをドラッグして画面の好きな場所へ移動","detail":"デバイス上部の色付きヘッダー部分を指やペン・マウスでつかんで動かすと、利き手（左手・右手）やツールバーの位置に合わせて画面内のどこへでも配置できます。"},{"heading":"② 右下角の斜めグリップ（または編集バーの倍率－/＋）で65%〜160%拡大縮小","detail":"デバイス右下角の斜め線ハンドルをドラッグすると、文字やボタンの比率を保ったまま65%〜160%まで無段階にサイズ変更できます。編集モード下部の「100% － / ＋」でも10%刻みで調整可能です。"},{"heading":"③ 右上の「－」ボタンで細長いヘッダーバーだけに折りたたみ（最小化）","detail":"キャンバス全体を広く見渡したい時は、右上の「－」を1タップ。キーパッド部分だけが折りたたまれ、タイマーだけを表示したスリムバーになります。もう一度「－」を押すと元の大きさに戻ります。"}],"tip":"もう一度お気に入りを押すか、右上の「×」ボタンを押すといつでもスッキリ閉じられます。","diagramId":"p2_move_scale_minimize"},{"category":"3 / 12","title":"4色テーマ着せ替え＆静音タイマーの使い方","subtitle":"気分に合わせたカラー変更と、深夜・図書館・カフェでも安心な無音＆極小音量設計","steps":[{"heading":"① ヘッダー左端の4色の丸ボタン（青・ピンク・緑・紫）で即時着せ替え","detail":"左上の4つの丸アイコンをタップするだけで、ヘッダーバー・ボタン枠線・サイズカードの色合いが「ブルー／ピンク／グリーン／パープル」へ瞬時に切り替わります。"},{"heading":"② タイマー表示（60:00など）をタップして設定パネルを開く","detail":"丸ボタン横のタイマーチップを押すと設定パネルが開き、「カウントダウン（ワンドロ60分/30分/15分/5分・自由入力）」と「カウントアップ（経過時間計測）」を切り替えられます。"},{"heading":"③ 音量0〜100%スライダー・完全無音（点滅のみ）・テスト鳴らし対応","detail":"初期音量は周囲に漏れない極小12%に設定済み。「無音・点滅のみにする」を押せば音を一切鳴らさず赤い画面点滅だけで終了を通知します。事前に「テスト鳴らし」で実際の音を確認できます。"}],"tip":"カウントダウンが「00:00」になるとタイマーチップが赤く点滅してお知らせします。「リセット」でいつでも元の時間に戻せます。","diagramId":"p3_themes_silent_timer"},{"category":"4 / 12","title":"縦長「▲ サイズ / ▼」カードとリアルタイムpx表示","subtitle":"目視で太さを確認しながら、ストロークの合間に一瞬でブラシ径を上下させる","steps":[{"heading":"① 上半分「▲ サイズ」タップで太く、下半分「▼」タップで細く調整","detail":"縦2マス分の大きなサイズカードは、上半分を押すとブラシサイズが増加（＋2px / ]キー送信）、色付きの下半分を押すと減少（－2px / [キー送信）します。親指を見ずに押し分けられる設計です。"},{"heading":"② カード中央に現在のブラシ太さ（px数値）をリアルタイム表示","detail":"サイズを変更するとカード中央の「--」が「16px」「24px」のようにリアルタイム更新されるため、キャンバスに試し描きする前から現在のペン太さを一目で把握できます。"},{"heading":"③ サイズカード自体も編集モードで好きな列へドラッグ移動可能","detail":"初期状態では右端に配置されていますが、「編集」を押してドラッグすれば、左端や中央など自分の親指が最も届きやすい列へ自由に移動できます。"}],"tip":"ラフ描きは大きく（30〜60px）、主線入れは細く（4〜12px）とメリハリをつけると描画スピードが格段に上がります。","diagramId":"p4_realtime_brush_sync"},{"category":"5 / 12","title":"iPad・液タブで疲れない！片手お絵描き配置のコツ","subtitle":"視線移動と腕の往復を減らして、長時間でもサクサク描けるゴールデン配置","steps":[{"heading":"① 最上段（1行目）に「やり直す・消しゴム・ペン・戻す」を集約","detail":"お絵描きで最も押す回数が多い「戻す(Ctrl+Z)」「やり直す(Ctrl+Y)」「ペン(B)」「消しゴム(E)」を1段目に並べることで、画面端のツールバーまで手を伸ばす動作をゼロにします。"},{"heading":"② 2段目に「左右反転(H)・スポイト(I)・手のひら(Space)・プリセット」を配置","detail":"デッサンの歪みを瞬時に確認する「左右反転(H)」と色拾い「スポイト(I)」を親指の届く2段目に入れると、キャンバスのバランス確認と着彩テンポが劇的に向上します。"},{"heading":"③ 迷ったら「標準」「厚塗り・イラスト特化」「Art Jam 速描き」から一括適用","detail":"「編集」からいずれかのボタンをタップすると開くパネル下部に、用途別の3大おすすめテンプレートを用意。1タップで理想の配列へ切り替えられます。"}],"tip":"左手デバイスをキャンバスのすぐ隣に浮かべておくと、視線をキャンバスから外さずにブラインドタッチ感覚で操作できます。","diagramId":"p5_one_handed_tips"},{"category":"6 / 12","title":"編集モードでのドラッグ＆ドロップ位置入替","subtitle":"ボタン同士も、縦2マス分の「サイズ」カードも、つかんで離すだけで直感入替","steps":[{"heading":"① 右上の「編集」ボタンを押して編集モードへ切り替える","detail":"ヘッダー右上の「編集」をタップするとボタン表示が「完了」に変わり、各キーの下に割り当てキー名が表示され、空き枠には「＋」マークが現れます。"},{"heading":"② 動かしたいボタンをつかんで、入れ替え先の枠へドラッグ＆ドロップ","detail":"入れ替えたいボタンをドラッグして別のボタン（または空き枠）の上で離すと、2つの枠の中身がそのまま入れ替わります。表示名もキー設定も自動で追従します。"},{"heading":"③ 縦長「▲ サイズ / ▼」カードもドラッグで列ごと入替可能","detail":"右端の縦2マス「サイズ」カードをつかんで左側の列へドロップすると、縦2マス形状を保ったまま指定した列へ移動し、元の列のボタンは空いた列へ綺麗にスライドします。"}],"tip":"配置を整え終わったら右上の「完了」を押すと、通常のお絵描きモードに戻り誤ドラッグを防げます。","diagramId":"p6_edit_dnd_swap"},{"category":"7 / 12","title":"Magma（JAM）のツールプリセット 1〜6 の登録方法","subtitle":"下描き鉛筆・主線ペン・塗りブラシ・ぼかしを1ボタンで切り替える基本設定","steps":[{"heading":"① Magmaのブラシ設定で好みのペン（種類・太さ・不透明度）を作る","detail":"Magmaのキャンバス画面で、ブラシの種類（鉛筆・Gペン・エアブラシ等）、太さ（Size）、不透明度（Opacity）を自分の描きやすい状態に調整します。"},{"heading":"② プリセット枠（1〜6番）へ現在のブラシ状態を保存する","detail":"Magma上部のツールバー／プリセットスロット（1〜6番）を右クリック（またはメニューから「Save to Tool Preset 1〜6」）して、調整したブラシを登録します。"},{"heading":"③ 数字キー「1」〜「6」を押すだけでいつでも瞬時に呼び出し！","detail":"プリセット1〜6に保存したブラシは、キーボードの数字キー「1」「2」「3」「4」「5」「6」を押すだけで、パネルを開かずに一瞬で切り替わります。"}],"tip":"おすすめ例：1＝下描き鉛筆、2＝主線Gペン、3＝塗り丸ペン、4＝エアブラシ、5＝水彩ぼかし、6＝細部修正ペン にすると迷いません！","diagramId":"p7_jam_presets_register"},{"category":"8 / 12","title":"好きな表示名とショートカットキーを自由に登録","subtitle":"プリセット選択から自由なキー入力（Ctrl+Z / Shift+Alt+S / 数字キー等）まで完全対応","steps":[{"heading":"① 「編集」モード中に登録したいボタン（または「＋」空き枠）をタップ","detail":"編集モード状態で任意の枠をタップすると、デバイスのすぐ横に「機能割り当て」パネルが開き、選択中の枠番号（例：枠 #5）が表示されます。"},{"heading":"② プルダウンから定番機能を選ぶか「カスタムキー（自由入力）」を選択","detail":"一覧から「スポイト(I)」「左右反転(H)」「投げ縄(L)」「プリセット1〜3」などを選ぶだけで即登録。独自のキーを使いたい時は一番下の「カスタムキー（自由入力）」を選びます。"},{"heading":"③ 「表示名」と「割り当てキー」を入力して「完了」を押すだけ","detail":"例えば表示名に「主線ペン」、割り当てキーに「2」と入力すれば、ボタン表面に「主線ペン」、下に小さく「2」と表示され、タップ時にそのキーが送信されます。"}],"tip":"不要になった枠はプルダウンから「空き枠（ブランク）」を選ぶと、すっきりした空白スロットに戻せます。","diagramId":"p8_custom_key_register"},{"category":"9 / 12","title":"行・列の増減（1〜4行 × 2〜6列）と自動再配置","subtitle":"画面サイズに合わせてボタン数を増減しても、大切な登録ボタンが消えない安心設計","steps":[{"heading":"① 「編集」モード下部のスリムバーにある「行 －/＋」「列 －/＋」をタップ","detail":"編集モードにするとデバイス下端にスリム操作バーが現れます。「行」は1〜4行、「列」は2〜6列の範囲でワンタップずつ増減できます。"},{"heading":"② 座標保持＆自動再配置（オートリロケート）でボタンを自動保護！","detail":"行や列を減らした際、内側にあるボタンの座標はそのまま維持され、はみ出した列・行にあったボタンも空き枠があれば自動的に空きスロットへ移動して保護されます。"},{"heading":"③ 空き枠がゼロで消去が発生する時だけ確認バーを表示","detail":"すべての枠が埋まっている状態でさらに縮小する場合のみ、「ボタン◯個が消去されます。縮小しますか？」と確認バーが出るため、誤操作で設定を失う心配がありません。"}],"tip":"間違えて変更してしまった時は、スリムバー右端の「初期化」ボタンでいつでも初期の3列×2行レイアウトへ戻せます。","diagramId":"p9_row_col_auto_relocate"},{"category":"10 / 12","title":"M1共有コードを使った設定のバックアップ＆復元","subtitle":"行数・列数・全ボタンのキー配置・サイズカード位置・倍率まで1本の文字列に凝縮","steps":[{"heading":"① 編集バーの「共有」ボタンを押して「M1コピー」をタップ","detail":"「編集 ＞ 共有」を開くと、現在のレイアウト全体が「M1:eyJ2Ijox...」という専用コードに自動変換されています。「M1コピー」を押すとクリップボードにコピーされます。"},{"heading":"② メモ帳・Discordの自分専用サーバー・Keepなどに貼り付けて保管","detail":"ブラウザの履歴やCookieを削除した時の保険として、お気に入りのボタン配置が完成したらM1コードをメモアプリへ保存しておくのがおすすめです。"},{"heading":"③ 復元・別端末移行時は入力欄にM1コードを貼り付けて「読込」を押す","detail":"iPadとPCで同じ配置を使いたい時や設定を戻したい時は、入力欄に「M1:...」を貼り付けて「読込」を押すだけで、すべてのボタン配置・倍率まで一瞬で完全復元されます。"}],"tip":"お絵描き仲間やフォロワーさんに自分のおすすめ左手デバイス配置をSNSでシェアするのにもそのまま使えます！","diagramId":"p10_m1_share_backup"},{"category":"11 / 12","title":"JAM標準ショートカット（Edit ＞ Keyboard Shortcuts）連携","subtitle":"Magma側の自由なキー設定と左手デバイスを噛み合わせて最強の作業環境を作る","steps":[{"heading":"① Magma画面左上メニュー「Edit ＞ Keyboard Shortcuts」を開く","detail":"Magmaのキャンバス画面左上にある「Edit」をクリックし、メニュー下部の「Keyboard Shortcuts...」を選択すると、Magmaの全機能キー割り当て一覧が開きます。"},{"heading":"② 検索欄で機能を探し、右側のキー枠をクリックして好きなキーを割り当て","detail":"検索ボックスに「Preset」「Flip」「Brush」などと入力し、変更したい項目の右側キー枠をクリックして割り当てたいキー（例：1, 2, H, [ , ] ）を1回押します。"},{"heading":"③ 左手デバイスの「割り当てキー」に同じ文字を設定して完全連携！","detail":"Magma側で設定したキー文字と、本ツールの「編集 ＞ カスタムキー」に入力した文字を一致させれば、ブラシプリセット切替もキャンバス操作もすべて左手デバイスから一発操作できます。"}],"tip":"※必ずキーボードが「半角英数（IMEオフ）」の状態で操作してください。全角ひらがな入力状態だとショートカットが反応しません。","diagramId":"p11_jam_shortcuts_integration"},{"category":"12 / 12","title":"このツール気に入ったらフォローしてね！","subtitle":"MagmaやArt Jamでのお絵描きがもっと楽しくなったら、ぜひ応援よろしくお願いします！","steps":[{"heading":"① このツール気に入ったらフォローしてね！（by Houdana✦）","detail":"最後まで全12ページの図解ガイドをご覧いただきありがとうございます！日々のイラスト作品やArt Jamでの制作物をMagmaギャラリーで公開していますので、ぜひフォローやいいねで応援していただけると嬉しいです！"},{"heading":"② Magma ギャラリー＆BOOTHショップのご案内","detail":"登録ページの「Magmaで Houdana✦ をフォローする ↗」および「BOOTHショップを見る ↗」から、作品一覧や他の便利な制作支援アイテムもご覧いただけます。"},{"heading":"③ さっそく右上の「×」または「？」を押して使ってみよう！","detail":"このヘルプを閉じるとすぐに左手デバイスの操作画面に戻ります。素敵な Magma ＆ Art Jam ライフをお楽しみください！"}],"tip":"by Houdana✦ ｜ ギャラリーURL：https://magma.com/artist/eieieo/gallery","diagramId":"p12_closing_follow"}];
+  var DEFAULT_SLOTS = [
+    { id: "redo", label: "やり直す", keyHint: "Ctrl+Y", keyCode: "KeyY" },
+    { id: "eraser", label: "消しゴム", keyHint: "E", keyCode: "KeyE" },
+    { id: "undo", label: "戻す", keyHint: "Ctrl+Z", keyCode: "KeyZ" },
+    { id: "pen", label: "ペン", keyHint: "B", keyCode: "KeyB" }
+  ];
+  var PRESET_MAP = {
+    redo: { label: "やり直す", keyHint: "Ctrl+Y", keyCode: "KeyY" },
+    undo: { label: "戻す", keyHint: "Ctrl+Z", keyCode: "KeyZ" },
+    pen: { label: "ペン", keyHint: "B", keyCode: "KeyB" },
+    eraser: { label: "消しゴム", keyHint: "E", keyCode: "KeyE" },
+    eyedrop: { label: "スポイト", keyHint: "I", keyCode: "KeyI" },
+    flip: { label: "左右反転", keyHint: "H", keyCode: "KeyH" },
+    lasso: { label: "投げ縄", keyHint: "L", keyCode: "KeyL" },
+    fill: { label: "塗りつぶし", keyHint: "G", keyCode: "KeyG" },
+    hand: { label: "手のひら", keyHint: "Space", keyCode: "Space" },
+    zoomIn: { label: "拡大", keyHint: "+", keyCode: "Equal" },
+    zoomOut: { label: "縮小", keyHint: "-", keyCode: "Minus" },
+    clear: { label: "全消去", keyHint: "Del", keyCode: "Delete" },
+    preset1: { label: "プリセット1", keyHint: "1", keyCode: "Digit1" },
+    preset2: { label: "プリセット2", keyHint: "2", keyCode: "Digit2" },
+    preset3: { label: "プリセット3", keyHint: "3", keyCode: "Digit3" }
+  };
+  var THEMES = [
+    { bar: "#659df6", border: "#93c5fd", tint: "#eef4ff", text: "#1d4ed8" },
+    { bar: "#ec709b", border: "#f9a8d4", tint: "#fdf2f8", text: "#be185d" },
+    { bar: "#4ade80", border: "#86efac", tint: "#f0fdf4", text: "#15803d" },
+    { bar: "#a78bfa", border: "#c4b5fd", tint: "#f5f3ff", text: "#6d28d9" }
+  ];
+
+  var state = {
+    rows: 2,
+    cols: 2,
+    slots: JSON.parse(JSON.stringify(DEFAULT_SLOTS)),
+    sizeCol: 2,
+    sizeStartRow: 0,
+    brushSize: null,
+    scale: 100,
+    themeIdx: 0,
+    editMode: false,
+    minimized: false,
+    selectedIdx: 0,
+    guidePage: 0,
+    timerMode: "wandoro",
+    timerInitial: 3600,
+    timerSec: 3600,
+    timerRunning: true,
+    timerMuted: false,
+    timerVol: 12,
+    posX: 16,
+    posY: 16
+  };
+
+  function showLandingToast(msg) {
+    var el = document.getElementById("landing-toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(el._t);
+    el._t = setTimeout(function() { el.classList.remove("show"); }, 2400);
+  }
+
+  function showDeviceToast(msg) {
+    var el = document.getElementById("lh-status-pill");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(el._t);
+    el._t = setTimeout(function() { el.classList.remove("show"); }, 2200);
+  }
+
+  function copyStr(text, label) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() {
+        showLandingToast(label + "をコピーしました");
+        showDeviceToast(label + "をコピーしました");
+      }).catch(function() {
+        showLandingToast(label + "を選択しました");
+      });
+    } else {
+      showLandingToast(label + "を選択しました");
+    }
+  }
+
+  // Page Background Customizer with Auto-Contrast Text
+  function applyPageBg(hex) {
+    if (!/^#[0-9a-fA-F]{6}$/.test(hex)) hex = "#ffffff";
+    hex = hex.toLowerCase();
+    document.documentElement.style.backgroundColor = hex;
+    document.body.style.backgroundColor = hex;
+    var r = parseInt(hex.slice(1, 3), 16);
+    var g = parseInt(hex.slice(3, 5), 16);
+    var b = parseInt(hex.slice(5, 7), 16);
+    var isDark = (r * 299 + g * 587 + b * 114) / 1000 < 128;
+    document.body.style.color = isDark ? "#f8fafc" : "#1f2937";
+    document.getElementById("bg-hex-label").textContent = hex;
+    document.getElementById("bg-color-picker").value = hex;
+    document.querySelectorAll(".swatch").forEach(function(sw) {
+      var isSel = sw.getAttribute("data-bg") === hex;
+      sw.classList.toggle("active", isSel);
+      sw.textContent = isSel ? "✓" : "";
+    });
+    try { localStorage.setItem("magma-lh-page-bg-color", hex); } catch (e) {}
+  }
+
+  document.querySelectorAll(".swatch").forEach(function(sw) {
+    sw.addEventListener("click", function() {
+      applyPageBg(sw.getAttribute("data-bg"));
+      showLandingToast("背景色を変更しました");
+    });
+  });
+  document.getElementById("bg-color-picker").addEventListener("input", function(e) {
+    applyPageBg(e.target.value);
+  });
+  document.getElementById("bg-reset-btn").addEventListener("click", function() {
+    applyPageBg("#ffffff");
+    showLandingToast("背景色をホワイトにリセットしました");
+  });
+  try {
+    var savedBg = localStorage.getItem("magma-lh-page-bg-color");
+    if (savedBg) applyPageBg(savedBg);
+  } catch (e) {}
+
+  // Landing Page Buttons
+  document.getElementById("copy-spell-btn").addEventListener("click", function() {
+    copyStr(document.getElementById("spell-textarea").value, "タブレット用呪文");
+  });
+  document.getElementById("toggle-spell-btn").addEventListener("click", function() {
+    document.getElementById("spell-textarea").classList.toggle("show");
+  });
+  document.getElementById("bookmarklet-link").addEventListener("click", function(e) {
+    e.preventDefault();
+    openDevice(false);
+  });
+  document.getElementById("launch-device-btn").addEventListener("click", function() {
+    openDevice(false);
+  });
+  document.getElementById("open-help-direct-btn").addEventListener("click", function() {
+    openDevice(true);
+  });
+
+  // Encode / Decode M1
+  function encodeM1Current() {
+    var payload = JSON.stringify({
+      v: 1,
+      r: state.rows,
+      c: state.cols,
+      s: state.slots,
+      sc: state.sizeCol,
+      sr: state.sizeStartRow,
+      z: state.scale
+    });
+    var bytes = new TextEncoder().encode(payload);
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return "M1:" + btoa(bin);
+  }
+
+  function decodeM1Code(code) {
+    try {
+      var clean = code.trim().replace(/^M1:/, "");
+      var bin = atob(clean);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var parsed = JSON.parse(new TextDecoder().decode(bytes));
+      if (parsed && typeof parsed.r === "number" && typeof parsed.c === "number" && Array.isArray(parsed.s)) {
+        state.rows = Math.max(1, Math.min(4, parsed.r));
+        state.cols = Math.max(2, Math.min(6, parsed.c));
+        state.slots = parsed.s;
+        var span = Math.min(2, state.rows);
+        state.sizeCol = typeof parsed.sc === "number" ? Math.max(0, Math.min(state.cols, parsed.sc)) : state.cols;
+        state.sizeStartRow = typeof parsed.sr === "number" ? Math.max(0, Math.min(state.rows - span, parsed.sr)) : 0;
+        state.scale = typeof parsed.z === "number" ? Math.max(65, Math.min(160, parsed.z)) : 100;
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  // Coordinate-Preserving Row/Col Resize
+  function resizeGrid(newRows, newCols) {
+    var nextRows = Math.max(1, Math.min(4, newRows));
+    var nextCols = Math.max(2, Math.min(6, newCols));
+    if (nextRows === state.rows && nextCols === state.cols) return;
+    var nextSlots = new Array(nextRows * nextCols).fill(null);
+    var displaced = [];
+    for (var r = 0; r < state.rows; r++) {
+      for (var c = 0; c < state.cols; c++) {
+        var item = state.slots[r * state.cols + c] || null;
+        if (!item) continue;
+        if (r < nextRows && c < nextCols) {
+          nextSlots[r * nextCols + c] = item;
+        } else {
+          displaced.push(item);
+        }
+      }
+    }
+    var relocated = 0;
+    for (var i = 0; i < displaced.length; i++) {
+      var emptyIdx = nextSlots.indexOf(null);
+      if (emptyIdx !== -1) {
+        nextSlots[emptyIdx] = displaced[i];
+        relocated++;
+      }
+    }
+    state.rows = nextRows;
+    state.cols = nextCols;
+    state.slots = nextSlots;
+    var span = Math.min(2, nextRows);
+    state.sizeCol = Math.max(0, Math.min(nextCols, state.sizeCol));
+    state.sizeStartRow = Math.max(0, Math.min(nextRows - span, state.sizeStartRow));
+    renderDevice();
+    showDeviceToast(
+      relocated > 0
+        ? nextRows + "行×" + nextCols + "列に変更（ボタン" + relocated + "個を空き枠へ自動移動）"
+        : nextRows + "行×" + nextCols + "列に変更しました"
+    );
+  }
+
+  // Render SVG Diagrams for all 12 Help Pages
+  function renderHelpSvg(id) {
+    var frame = '<rect x="8" y="6" width="624" height="192" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>' +
+      '<path d="M9 20 A13 13 0 0 1 22 7 L618 7 A13 13 0 0 1 631 20 L631 36 L9 36 Z" fill="#f1f7fe"/>' +
+      '<circle cx="28" cy="21" r="5" fill="#fca5a5"/><circle cx="44" cy="21" r="5" fill="#fde047"/><circle cx="60" cy="21" r="5" fill="#86efac"/>';
+    if (id === "p1_overview") {
+      return '<svg viewBox="0 0 640 205" style="width:100%;height:auto;display:block;">' + frame +
+        '<text x="84" y="25" font-size="11" fill="#3b82f6" font-weight="bold">magma.com / キャンバス描画画面</text>' +
+        '<rect x="24" y="48" width="328" height="134" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>' +
+        '<path d="M25 60 A11 11 0 0 1 36 49 L340 49 A11 11 0 0 1 351 60 L351 74 L25 74 Z" fill="#659df6"/>' +
+        '<circle cx="40" cy="61" r="4" fill="#fff"/><circle cx="52" cy="61" r="4" fill="#f9a8d4"/><circle cx="64" cy="61" r="4" fill="#86efac"/>' +
+        '<rect x="78" y="54" width="46" height="14" rx="7" fill="rgba(255,255,255,0.28)"/><text x="101" y="64" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="bold">40:26</text>' +
+        '<text x="312" y="65" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold">？ 編集 － ×</text>' +
+        '<rect x="35" y="84" width="56" height="42" rx="8" fill="#fff" stroke="#93c5fd" stroke-width="1.5"/><text x="63" y="109" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="bold">やり直す</text>' +
+        '<rect x="97" y="84" width="56" height="42" rx="8" fill="#fff" stroke="#93c5fd" stroke-width="1.5"/><text x="125" y="109" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="bold">消しゴム</text>' +
+        '<rect x="159" y="84" width="56" height="42" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/><text x="187" y="109" font-size="10.5" fill="#1d4ed8" text-anchor="middle" font-weight="bold">ペン</text>' +
+        '<rect x="221" y="84" width="56" height="42" rx="8" fill="#fff" stroke="#93c5fd" stroke-width="1.5"/><text x="249" y="109" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="bold">戻す</text>' +
+        '<rect x="35" y="132" width="56" height="40" rx="8" fill="#f3f4f6"/><rect x="97" y="132" width="56" height="40" rx="8" fill="#f3f4f6"/>' +
+        '<rect x="159" y="132" width="56" height="40" rx="8" fill="#f3f4f6"/><rect x="221" y="132" width="56" height="40" rx="8" fill="#f3f4f6"/>' +
+        '<rect x="284" y="84" width="58" height="88" rx="8" fill="#fff" stroke="#93c5fd" stroke-width="1.5"/><rect x="285" y="142" width="56" height="29" rx="7" fill="#eef4ff"/>' +
+        '<text x="313" y="101" font-size="9.5" fill="#334155" text-anchor="middle" font-weight="bold">▲ サイズ</text>' +
+        '<text x="313" y="125" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="bold">16px</text>' +
+        '<text x="313" y="161" font-size="10.5" fill="#334155" text-anchor="middle" font-weight="bold">▼</text>' +
+        '<text x="401" y="104" font-size="10.5" fill="#2563eb" text-anchor="middle" font-weight="bold">ワンタップ送信</text>' +
+        '<line x1="360" y1="115" x2="434" y2="115" stroke="#3b82f6" stroke-width="2.5"/><polygon points="434,110 444,115 434,120" fill="#3b82f6"/>' +
+        '<circle cx="516" cy="112" r="54" fill="#f4f8ff" stroke="#93c5fd" stroke-width="2" stroke-dasharray="5 4"/>' +
+        '<path d="M492 116 Q516 86 540 116" fill="none" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/>' +
+        '<circle cx="501" cy="106" r="3.5" fill="#3b82f6"/><circle cx="531" cy="106" r="3.5" fill="#3b82f6"/>' +
+        '<text x="516" y="184" font-size="10.5" fill="#475569" text-anchor="middle">Magmaのキャンバス上に直接オーバーレイ表示！</text></svg>';
+    }
+    var p = GUIDE_PAGES[state.guidePage] || GUIDE_PAGES[0];
+    return '<svg viewBox="0 0 640 165" style="width:100%;height:auto;display:block;">' + frame +
+      '<text x="84" y="25" font-size="11" fill="#3b82f6" font-weight="bold">' + p.category + ' : ' + p.title + '</text>' +
+      '<rect x="24" y="48" width="592" height="102" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>' +
+      '<text x="320" y="84" font-size="14" fill="#1e3a8a" text-anchor="middle" font-weight="bold">' + p.title + '</text>' +
+      '<text x="320" y="110" font-size="11" fill="#334155" text-anchor="middle">' + p.subtitle + '</text>' +
+      '<text x="320" y="134" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="bold">下の①〜③手順とヒントを確認して操作しよう！</text></svg>';
+  }
+
+  function renderHelpPage() {
+    var p = GUIDE_PAGES[state.guidePage] || GUIDE_PAGES[0];
+    document.getElementById("help-title").textContent = p.title;
+    document.getElementById("help-sub").textContent = p.subtitle;
+    document.getElementById("help-diagram-box").innerHTML = renderHelpSvg(p.diagramId);
+    var stepsHtml = p.steps.map(function(st) {
+      return '<div class="help-step"><div class="help-step-h">' + st.heading + '</div><div class="help-step-d">' + st.detail + '</div></div>';
+    }).join("");
+    if (p.tip) {
+      stepsHtml += '<div class="help-tip">💡 ' + p.tip + '</div>';
+    }
+    document.getElementById("help-steps-box").innerHTML = stepsHtml;
+    var pager = document.getElementById("help-pager");
+    pager.innerHTML = "";
+    GUIDE_PAGES.forEach(function(_, idx) {
+      var btn = document.createElement(BTN_TAG);
+      btn.type = "button";
+      btn.className = "page-dot" + (idx === state.guidePage ? " active" : "");
+      btn.textContent = String(idx + 1);
+      btn.addEventListener("click", function() {
+        state.guidePage = idx;
+        renderHelpPage();
+      });
+      pager.appendChild(btn);
+    });
+  }
+
+  function closeAllSidePopovers() {
+    document.getElementById("timer-side-card").classList.remove("show");
+    document.getElementById("cell-side-card").classList.remove("show");
+    document.getElementById("share-side-card").classList.remove("show");
+    document.getElementById("help-panel").classList.remove("show");
+    document.getElementById("lh-help-btn").classList.remove("active");
+  }
+
+  function openDevice(withHelp) {
+    var stage = document.getElementById("lh-stage");
+    stage.classList.add("open");
+    stage.style.left = state.posX + "px";
+    stage.style.top = state.posY + "px";
+    renderDevice();
+    if (withHelp) {
+      closeAllSidePopovers();
+      document.getElementById("help-panel").classList.add("show");
+      document.getElementById("lh-help-btn").classList.add("active");
+      renderHelpPage();
+    }
+  }
+
+  function renderDevice() {
+    var theme = THEMES[state.themeIdx];
+    var sf = state.scale / 100;
+    var baseW = state.cols <= 2 ? 360 : Math.min(640, 360 + (state.cols - 2) * 86);
+    var dev = document.getElementById("lh-device");
+    dev.style.width = Math.round(baseW * sf) + "px";
+
+    var hdr = document.getElementById("lh-header");
+    hdr.style.background = theme.bar;
+    document.querySelectorAll(".theme-dot").forEach(function(d) {
+      d.classList.toggle("active", Number(d.getAttribute("data-theme")) === state.themeIdx);
+    });
+
+    document.getElementById("lh-edit-btn").textContent = state.editMode ? "完了" : "編集";
+    document.getElementById("lh-edit-btn").classList.toggle("active", state.editMode);
+    document.getElementById("lh-body").classList.toggle("hidden", state.minimized);
+    document.getElementById("lh-edit-bar").classList.toggle("show", !state.minimized && state.editMode);
+
+    document.getElementById("lbl-rows").textContent = String(state.rows);
+    document.getElementById("lbl-cols").textContent = String(state.cols);
+    document.getElementById("lbl-scale").textContent = state.scale + "%";
+    document.getElementById("row-dec").disabled = state.rows <= 1;
+    document.getElementById("row-inc").disabled = state.rows >= 4;
+    document.getElementById("col-dec").disabled = state.cols <= 2;
+    document.getElementById("col-inc").disabled = state.cols >= 6;
+    document.getElementById("scale-dec").disabled = state.scale <= 65;
+    document.getElementById("scale-inc").disabled = state.scale >= 160;
+
+    var grid = document.getElementById("lh-grid");
+    var totalCols = state.cols + 1;
+    var rowH = Math.max(46, Math.round(64 * sf));
+    grid.style.gridTemplateColumns = "repeat(" + totalCols + ", minmax(0, 1fr))";
+    grid.style.gridTemplateRows = "repeat(" + state.rows + ", minmax(" + rowH + "px, 1fr))";
+    grid.innerHTML = "";
+
+    var clampedSizeCol = Math.max(0, Math.min(state.cols, state.sizeCol));
+    var sizeSpan = Math.min(2, state.rows);
+    var clampedSizeRow = Math.max(0, Math.min(state.rows - sizeSpan, state.sizeStartRow));
+
+    for (var r = 0; r < state.rows; r++) {
+      for (var c = 0; c < state.cols; c++) {
+        (function(rIdx, regCol) {
+          var gCol = regCol >= clampedSizeCol ? regCol + 1 : regCol;
+          var sIdx = rIdx * state.cols + regCol;
+          var slot = state.slots[sIdx] || null;
+          var cell = document.createElement("div");
+          cell.style.gridRow = String(rIdx + 1);
+          cell.style.gridColumn = String(gCol + 1);
+          if (slot) {
+            cell.className = "lh-key";
+            cell.style.borderColor = theme.border;
+            cell.innerHTML =
+              '<span class="lh-key-label" style="font-size:' + Math.max(11, Math.round(14 * sf)) + 'px;">' + slot.label + '</span>' +
+              '<span class="lh-key-hint" style="font-size:' + Math.max(10, Math.round(12 * sf)) + 'px;">' + slot.keyHint + '</span>';
+            cell.addEventListener("click", function() {
+              if (state.editMode) {
+                openCellCard(sIdx);
+              } else {
+                cell.style.background = theme.tint;
+                showDeviceToast(slot.label + " (" + slot.keyHint + ") を送信");
+                setTimeout(function() { cell.style.background = "#ffffff"; }, 220);
+              }
+            });
+          } else {
+            cell.className = "lh-empty";
+            if (state.editMode) cell.textContent = "＋";
+            cell.addEventListener("click", function() {
+              if (state.editMode) openCellCard(sIdx);
+            });
+          }
+          grid.appendChild(cell);
+        })(r, c);
+      }
+    }
+
+    // 2-cell vertical Size card
+    var sizeCard = document.createElement("div");
+    sizeCard.className = "lh-size-card";
+    sizeCard.style.gridColumn = String(clampedSizeCol + 1);
+    sizeCard.style.gridRow = (clampedSizeRow + 1) + " / span " + sizeSpan;
+    sizeCard.style.borderColor = theme.border;
+
+    var sTop = document.createElement("div");
+    sTop.className = "lh-size-top";
+    sTop.innerHTML =
+      '<span style="font-size:' + Math.max(10, Math.round(12 * sf)) + 'px;font-weight:600;color:#374151;">▲ サイズ</span>' +
+      '<span style="font-size:14px;font-weight:600;color:' + theme.text + ';">' + (state.brushSize === null ? "--" : state.brushSize + "px") + '</span>';
+    sTop.addEventListener("click", function() {
+      if (state.editMode) return;
+      state.brushSize = Math.min(200, (state.brushSize === null ? 16 : state.brushSize) + 2);
+      renderDevice();
+    });
+
+    var sBot = document.createElement("div");
+    sBot.className = "lh-size-bot";
+    sBot.style.background = theme.tint;
+    sBot.style.height = Math.max(32, Math.round(44 * sf)) + "px";
+    sBot.textContent = "▼";
+    sBot.addEventListener("click", function() {
+      if (state.editMode) return;
+      state.brushSize = Math.max(1, (state.brushSize === null ? 16 : state.brushSize) - 2);
+      renderDevice();
+    });
+
+    sizeCard.appendChild(sTop);
+    sizeCard.appendChild(sBot);
+    grid.appendChild(sizeCard);
+  }
+
+  function openCellCard(idx) {
+    state.selectedIdx = idx;
+    closeAllSidePopovers();
+    var slot = state.slots[idx] || null;
+    document.getElementById("cell-card-title").textContent = "枠 #" + (idx + 1) + " 機能割り当て";
+    document.getElementById("cell-label-input").value = slot ? slot.label : "";
+    document.getElementById("cell-key-input").value = slot ? slot.keyHint : "";
+    var sel = document.getElementById("cell-preset-select");
+    if (!slot) sel.value = "__blank__";
+    else if (PRESET_MAP[slot.id]) sel.value = slot.id;
+    else sel.value = "__custom__";
+    document.getElementById("cell-side-card").classList.add("show");
+  }
+
+  document.getElementById("cell-preset-select").addEventListener("change", function(e) {
+    var val = e.target.value;
+    if (val === "__blank__") {
+      state.slots[state.selectedIdx] = null;
+      document.getElementById("cell-label-input").value = "";
+      document.getElementById("cell-key-input").value = "";
+    } else if (PRESET_MAP[val]) {
+      var p = PRESET_MAP[val];
+      state.slots[state.selectedIdx] = { id: val, label: p.label, keyHint: p.keyHint, keyCode: p.keyCode };
+      document.getElementById("cell-label-input").value = p.label;
+      document.getElementById("cell-key-input").value = p.keyHint;
+    } else {
+      if (!state.slots[state.selectedIdx]) {
+        state.slots[state.selectedIdx] = { id: "custom-" + Date.now(), label: "カスタム", keyHint: "A", keyCode: "KeyA" };
+      }
+      document.getElementById("cell-label-input").value = state.slots[state.selectedIdx].label;
+      document.getElementById("cell-key-input").value = state.slots[state.selectedIdx].keyHint;
+    }
+    renderDevice();
+  });
+
+  document.getElementById("cell-label-input").addEventListener("input", function(e) {
+    var cur = state.slots[state.selectedIdx] || { id: "custom-" + Date.now(), label: "", keyHint: "A", keyCode: "KeyA" };
+    cur.label = e.target.value;
+    state.slots[state.selectedIdx] = cur.label.trim() ? cur : null;
+    renderDevice();
+  });
+
+  document.getElementById("cell-key-input").addEventListener("input", function(e) {
+    var cur = state.slots[state.selectedIdx] || { id: "custom-" + Date.now(), label: "新規", keyHint: "", keyCode: "KeyA" };
+    cur.keyHint = e.target.value;
+    state.slots[state.selectedIdx] = cur;
+    renderDevice();
+  });
+
+  // Header & Edit Bar Events
+  document.querySelectorAll(".theme-dot").forEach(function(dot) {
+    dot.addEventListener("click", function() {
+      state.themeIdx = Number(dot.getAttribute("data-theme"));
+      renderDevice();
+    });
+  });
+
+  document.getElementById("lh-help-btn").addEventListener("click", function() {
+    var panel = document.getElementById("help-panel");
+    var wasOpen = panel.classList.contains("show");
+    closeAllSidePopovers();
+    if (!wasOpen) {
+      panel.classList.add("show");
+      document.getElementById("lh-help-btn").classList.add("active");
+      renderHelpPage();
+    }
+  });
+  document.getElementById("help-close-btn").addEventListener("click", closeAllSidePopovers);
+
+  document.getElementById("lh-edit-btn").addEventListener("click", function() {
+    state.minimized = false;
+    state.editMode = !state.editMode;
+    if (!state.editMode) closeAllSidePopovers();
+    renderDevice();
+  });
+
+  document.getElementById("lh-min-btn").addEventListener("click", function() {
+    state.minimized = !state.minimized;
+    renderDevice();
+  });
+
+  document.getElementById("lh-close-btn").addEventListener("click", function() {
+    closeAllSidePopovers();
+    document.getElementById("lh-stage").classList.remove("open");
+  });
+
+  document.getElementById("row-dec").addEventListener("click", function() { resizeGrid(state.rows - 1, state.cols); });
+  document.getElementById("row-inc").addEventListener("click", function() { resizeGrid(state.rows + 1, state.cols); });
+  document.getElementById("col-dec").addEventListener("click", function() { resizeGrid(state.rows, state.cols - 1); });
+  document.getElementById("col-inc").addEventListener("click", function() { resizeGrid(state.rows, state.cols + 1); });
+  document.getElementById("scale-dec").addEventListener("click", function() {
+    state.scale = Math.max(65, state.scale - 10);
+    renderDevice();
+  });
+  document.getElementById("scale-inc").addEventListener("click", function() {
+    state.scale = Math.min(160, state.scale + 10);
+    renderDevice();
+  });
+
+  document.getElementById("share-open-btn").addEventListener("click", function() {
+    var card = document.getElementById("share-side-card");
+    var wasOpen = card.classList.contains("show");
+    closeAllSidePopovers();
+    if (!wasOpen) {
+      document.getElementById("m1-code-input").value = encodeM1Current();
+      card.classList.add("show");
+    }
+  });
+  document.getElementById("copy-m1-btn").addEventListener("click", function() {
+    copyStr(encodeM1Current(), "M1共有コード");
+  });
+  document.getElementById("load-m1-btn").addEventListener("click", function() {
+    if (decodeM1Code(document.getElementById("m1-code-input").value)) {
+      renderDevice();
+      closeAllSidePopovers();
+      showDeviceToast("M1コードを読み込みました");
+    } else {
+      showDeviceToast("M1コードの形式が正しくありません");
+    }
+  });
+
+  document.getElementById("reset-dev-btn").addEventListener("click", function() {
+    state.rows = 2;
+    state.cols = 2;
+    state.slots = JSON.parse(JSON.stringify(DEFAULT_SLOTS));
+    state.sizeCol = 2;
+    state.sizeStartRow = 0;
+    state.brushSize = null;
+    state.scale = 100;
+    closeAllSidePopovers();
+    renderDevice();
+    showDeviceToast("初期配置（3列×2行・標準）にリセットしました");
+  });
+
+  document.getElementById("close-timer-card").addEventListener("click", closeAllSidePopovers);
+  document.getElementById("close-cell-card").addEventListener("click", closeAllSidePopovers);
+  document.getElementById("close-share-card").addEventListener("click", closeAllSidePopovers);
+
+  // Timer Logic & Volume / Silent Controls
+  function playChime(force) {
+    if (!force && (state.timerMuted || state.timerVol <= 0)) return;
+    if (force && (state.timerMuted || state.timerVol <= 0)) return;
+    try {
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      var ctx = new AudioCtx();
+      var norm = Math.max(0, Math.min(1, state.timerVol / 100));
+      var peak = Math.max(0.0005, Math.pow(norm, 1.8) * 0.28);
+      [523.25, 659.25, 783.99, 1046.5].forEach(function(freq, i) {
+        var osc = ctx.createOscillator();
+        var g = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.14);
+        g.gain.setValueAtTime(0.0001, ctx.currentTime + i * 0.14);
+        g.gain.exponentialRampToValueAtTime(peak, ctx.currentTime + i * 0.14 + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.14 + 0.55);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(ctx.currentTime + i * 0.14);
+        osc.stop(ctx.currentTime + i * 0.14 + 0.6);
+      });
+    } catch (e) {}
+  }
+
+  function updateTimerDisplay() {
+    var m = Math.floor(state.timerSec / 60);
+    var s = state.timerSec % 60;
+    document.getElementById("lh-timer-text").textContent =
+      String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    var pill = document.getElementById("lh-timer-pill");
+    pill.classList.toggle("paused", !state.timerRunning);
+    document.getElementById("timer-toggle-btn").textContent = state.timerRunning ? "一時停止" : "スタート";
+  }
+
+  setInterval(function() {
+    if (!state.timerRunning) return;
+    if (state.timerMode === "wandoro") {
+      if (state.timerSec > 1) {
+        state.timerSec--;
+      } else if (state.timerSec === 1) {
+        state.timerSec = 0;
+        state.timerRunning = false;
+        var pill = document.getElementById("lh-timer-pill");
+        pill.classList.add("flash");
+        playChime(false);
+        showDeviceToast("⏰ タイマー終了！（00:00）");
+        setTimeout(function() { pill.classList.remove("flash"); }, 3200);
+      }
+    } else {
+      state.timerSec++;
+    }
+    updateTimerDisplay();
+  }, 1000);
+
+  document.getElementById("lh-timer-pill").addEventListener("click", function() {
+    var card = document.getElementById("timer-side-card");
+    var wasOpen = card.classList.contains("show");
+    closeAllSidePopovers();
+    if (!wasOpen) card.classList.add("show");
+  });
+
+  document.getElementById("timer-mute-btn").addEventListener("click", function() {
+    state.timerMuted = !state.timerMuted;
+    if (!state.timerMuted && state.timerVol === 0) state.timerVol = 12;
+    document.getElementById("timer-vol-slider").value = state.timerMuted ? "0" : String(state.timerVol);
+    document.getElementById("timer-mute-btn").textContent =
+      state.timerMuted || state.timerVol === 0 ? "🔕 完全無音（点滅のみ）ON" : "🔉 無音・点滅のみにする";
+    document.getElementById("timer-vol-label").textContent =
+      state.timerMuted || state.timerVol === 0 ? "0%（無音）" : state.timerVol + "%";
+  });
+
+  document.getElementById("timer-vol-slider").addEventListener("input", function(e) {
+    var v = Number(e.target.value);
+    state.timerVol = v;
+    state.timerMuted = v === 0;
+    document.getElementById("timer-mute-btn").textContent =
+      state.timerMuted ? "🔕 完全無音（点滅のみ）ON" : "🔉 無音・点滅のみにする";
+    document.getElementById("timer-vol-label").textContent =
+      state.timerMuted ? "0%（無音）" : v + "%";
+  });
+
+  document.getElementById("timer-test-btn").addEventListener("click", function() {
+    if (state.timerMuted || state.timerVol === 0) {
+      var pill = document.getElementById("lh-timer-pill");
+      pill.classList.add("flash");
+      showDeviceToast("無音モード中：赤い画面点滅のみでお知らせします");
+      setTimeout(function() { pill.classList.remove("flash"); }, 1400);
+    } else {
+      playChime(true);
+      showDeviceToast("音量 " + state.timerVol + "% でテスト鳴らし中");
+    }
+  });
+
+  document.getElementById("mode-down-btn").addEventListener("click", function() {
+    state.timerMode = "wandoro";
+    if (state.timerSec === 0) state.timerSec = state.timerInitial || 3600;
+    document.getElementById("preset-wrap").style.display = "flex";
+    updateTimerDisplay();
+  });
+  document.getElementById("mode-up-btn").addEventListener("click", function() {
+    state.timerMode = "elapsed";
+    document.getElementById("preset-wrap").style.display = "none";
+    updateTimerDisplay();
+  });
+
+  document.querySelectorAll(".preset-min").forEach(function(b) {
+    b.addEventListener("click", function() {
+      var m = Number(b.getAttribute("data-min"));
+      state.timerMode = "wandoro";
+      state.timerInitial = m * 60;
+      state.timerSec = m * 60;
+      state.timerRunning = false;
+      document.getElementById("custom-min").value = String(m);
+      document.getElementById("custom-sec").value = "00";
+      updateTimerDisplay();
+    });
+  });
+
+  document.getElementById("apply-timer-btn").addEventListener("click", function() {
+    var m = Math.max(0, Math.min(999, parseInt(document.getElementById("custom-min").value || "0", 10)));
+    var s = Math.max(0, Math.min(59, parseInt(document.getElementById("custom-sec").value || "0", 10)));
+    state.timerMode = "wandoro";
+    state.timerInitial = m * 60 + s;
+    state.timerSec = state.timerInitial;
+    state.timerRunning = false;
+    updateTimerDisplay();
+  });
+
+  document.getElementById("timer-toggle-btn").addEventListener("click", function() {
+    if (state.timerMode === "wandoro" && state.timerSec === 0) {
+      state.timerSec = state.timerInitial || 3600;
+      state.timerRunning = true;
+    } else {
+      state.timerRunning = !state.timerRunning;
+    }
+    updateTimerDisplay();
+  });
+
+  document.getElementById("timer-reset-btn").addEventListener("click", function() {
+    state.timerRunning = false;
+    state.timerSec = state.timerMode === "wandoro" ? state.timerInitial : 0;
+    updateTimerDisplay();
+  });
+
+  // Draggable Header Bar & Corner Resize Grip
+  var dragInfo = null;
+  var hdrEl = document.getElementById("lh-header");
+  hdrEl.addEventListener("pointerdown", function(e) {
+    if (e.target.closest(BTN_TAG) || e.target.closest(".theme-dot") || e.target.closest(".timer-pill")) return;
+    hdrEl.setPointerCapture(e.pointerId);
+    dragInfo = { sx: e.clientX, sy: e.clientY, ox: state.posX, oy: state.posY };
+  });
+  hdrEl.addEventListener("pointermove", function(e) {
+    if (!dragInfo) return;
+    state.posX = Math.max(0, Math.min(window.innerWidth - 180, dragInfo.ox + (e.clientX - dragInfo.sx)));
+    state.posY = Math.max(0, Math.min(window.innerHeight - 60, dragInfo.oy + (e.clientY - dragInfo.sy)));
+    var stage = document.getElementById("lh-stage");
+    stage.style.left = state.posX + "px";
+    stage.style.top = state.posY + "px";
+    stage.classList.toggle("dock-left", state.posX > window.innerWidth * 0.55);
+  });
+  hdrEl.addEventListener("pointerup", function(e) {
+    if (!dragInfo) return;
+    try { hdrEl.releasePointerCapture(e.pointerId); } catch (err) {}
+    dragInfo = null;
+  });
+
+  var gripEl = document.getElementById("lh-resize-grip");
+  var resizeInfo = null;
+  gripEl.addEventListener("pointerdown", function(e) {
+    e.stopPropagation();
+    gripEl.setPointerCapture(e.pointerId);
+    resizeInfo = { sx: e.clientX, sy: e.clientY, startScale: state.scale };
+  });
+  gripEl.addEventListener("pointermove", function(e) {
+    if (!resizeInfo) return;
+    var delta = ((e.clientX - resizeInfo.sx) + (e.clientY - resizeInfo.sy)) * 0.28;
+    state.scale = Math.max(65, Math.min(160, Math.round(resizeInfo.startScale + delta)));
+    renderDevice();
+  });
+  gripEl.addEventListener("pointerup", function(e) {
+    if (!resizeInfo) return;
+    try { gripEl.releasePointerCapture(e.pointerId); } catch (err) {}
+    resizeInfo = null;
+  });
+})();
+</script>
+
+</body></html>
